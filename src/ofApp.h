@@ -3,18 +3,20 @@
 #include "ofMain.h"
 
 class Cell {
-  public:
+public:
+
   Cell(int cellnumber);
+
   void draw();
-   
   void hop();
- 
+
   int cellnumber;
   int x;
   int y;
   int originalX;
   int originalY;
   ofColor c;
+  int circleSize;
 };
 
 class ofApp : public ofBaseApp{
