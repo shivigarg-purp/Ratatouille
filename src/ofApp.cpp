@@ -4,7 +4,7 @@ int randomint(int min, int max) {
     return std::rand() % (max - min + 1) + min;
 }
 
-const int windowWidth = 700;
+const int windowWidth = 500;
 
 //--------------------------------------------------------------
 Cell::Cell(int cellnumber) {
@@ -24,11 +24,13 @@ void Cell::hop(){
     this->y = this->originalY + yHop;
 
     // Hopping what color to draw
-    ofColor c1 = ofColor::crimson;
-    ofColor c2 = ofColor::cornflowerBlue;
-    ofColor c3 = ofColor::yellowGreen;
-    ofColor colors[] = {c1, c2, c3};
-    int randomIndex = randomint(0, 2);
+    ofColor c1 = ofColor::darkOrange;
+    ofColor c2 = ofColor::darkRed;
+    ofColor c3 = ofColor::orange;
+    ofColor c4 = ofColor::darkGreen;
+    ofColor c5 = ofColor::red;
+    ofColor colors[] = {c1, c2, c3, c4, c5};
+    int randomIndex = randomint(0, 4);
     this->c = colors[randomIndex];
 
     // Hopping what size to draw
