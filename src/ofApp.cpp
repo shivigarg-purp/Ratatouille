@@ -3,25 +3,6 @@
 int randomint(int min, int max) {
     return std::rand() % (max - min + 1) + min;
 }
-//--------------------------------------------------------------
-void ofApp::setup(){
-  ofSetBackgroundAuto(false);
-
-// createCanvas(500, 500);
-// background(0);
-// frameRate(32);
-
-  for (int i = 0; i < 9; i += 1) 
-  {
-    Cell c(i);
-    cellArray.push_back(c);
-  }
-}
-
-//--------------------------------------------------------------
-void ofApp::update(){
-
-}
 
 //--------------------------------------------------------------
 Cell::Cell(int cellnumber) {
@@ -73,14 +54,37 @@ void ofApp::draw(){
     speed = speed * -1;
   }
   
-  //strokeWeight(floor(random(75)));
-  int cellnumber = randomint(0, 9);
-  Cell cell = cellArray[cellnumber];
-  cell.draw();
-  cell.hop();
+  for (int i = 0; i < 9; i += 1) 
+  {
+    Cell cell = cellArray[i];
+    cell.hop();
+    cell.draw();
+  }  
 }
 
 //--------------------------------------------------------------
+
+void ofApp::setup(){
+  ofSetFrameRate(2);
+  ofSetBackgroundAuto(false);
+
+// createCanvas(500, 500);
+
+  for (int i = 0; i < 9; i += 1) 
+  {
+    Cell c(i);
+    cellArray.push_back(c);
+  }
+}
+
+//--------------------------------------------------------------
+
+void ofApp::update(){
+
+}
+
+//--------------------------------------------------------------
+
 void ofApp::exit(){
 
 }
