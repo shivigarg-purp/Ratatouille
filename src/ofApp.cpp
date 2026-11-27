@@ -53,7 +53,9 @@ void Cell::draw(){
 
 void ofApp::draw(){
  //background(255);
-ofSetColor(255, 255, 255);
+
+  ofSetColor(ofColor::white);
+  ofSetLineWidth(2.0);
   ofDrawLine(500 / 3, 0, 500 / 3, 500);
   ofDrawLine((500 * 2) / 3, 0, (500 * 2) / 3, 500);
   ofDrawLine(0, 500 / 3, 500, 500 / 3);
@@ -66,7 +68,7 @@ ofSetColor(255, 255, 255);
   if (y > 500 || x < 0) {
     speed = speed * -1;
   }
-  ofSetLineWidth(10.0);
+  
 
   //strokeWeight(floor(random(75)));
   int cellnumber = randomint(0, 9);
