@@ -4,11 +4,13 @@ int randomint(int min, int max) {
     return std::rand() % (max - min + 1) + min;
 }
 
+const int windowWidth = 700;
+
 //--------------------------------------------------------------
 Cell::Cell(int cellnumber) {
       this->cellnumber = cellnumber;
-      this->originalX = (this->cellnumber % 3) * (500 / 3) + 500 / 6;
-      this->originalY = std::floor(this->cellnumber / 3) * (500 / 3) + 500 / 6;
+      this->originalX = (this->cellnumber % 3) * (windowWidth / 3) + windowWidth / 6;
+      this->originalY = std::floor(this->cellnumber / 3) * (windowWidth / 3) + windowWidth / 6;
       this->hop();
 }
 
@@ -41,23 +43,15 @@ void Cell::draw(){
 void ofApp::draw(){
   ofSetColor(ofColor::white);
   ofSetLineWidth(2.0);
-  ofDrawLine(500 / 3, 0, 500 / 3, 500);
-  ofDrawLine((500 * 2) / 3, 0, (500 * 2) / 3, 500);
-  ofDrawLine(0, 500 / 3, 500, 500 / 3);
-  ofDrawLine(0, (500 * 2) / 3, 500, (500 * 2) / 3);
- // stroke("#fae");
- // strokeWeight(5);
-  //triangle(x, 150, x, 180, y, 165);
-  x = x + speed;
-  y = y + speed;
-  if (y > 500 || x < 0) {
-    speed = speed * -1;
-  }
+  ofDrawLine(windowWidth / 3, 0, windowWidth / 3, windowWidth);
+  ofDrawLine((windowWidth * 2) / 3, 0, (windowWidth * 2) / 3, windowWidth);
+  ofDrawLine(0, windowWidth / 3, windowWidth, windowWidth / 3);
+  ofDrawLine(0, (windowWidth * 2) / 3, windowWidth, (windowWidth * 2) / 3);
   
   for (int i = 0; i < 9; i += 1) 
   {
     Cell cell = cellArray[i];
-    cell.hop();
+    cell.hop(); // hop before drawing, since we get a 'copy' of the cell, not a reference to it. If we don't hop before drawing, the cell will always be drawn in the same place.
     cell.draw();
   }  
 }
@@ -68,7 +62,7 @@ void ofApp::setup(){
   ofSetFrameRate(2);
   ofSetBackgroundAuto(false);
 
-// createCanvas(500, 500);
+  ofSetWindowShape(windowWidth, windowWidth);
 
   for (int i = 0; i < 9; i += 1) 
   {
