@@ -44,7 +44,7 @@ void Cell::draw(){
 
 void ofApp::draw(){
   ofSetColor(ofColor::white);
-  ofSetLineWidth(2.0);
+  ofSetLineWidth(1.0);
   ofDrawLine(windowWidth / 3, 0, windowWidth / 3, windowWidth);
   ofDrawLine((windowWidth * 2) / 3, 0, (windowWidth * 2) / 3, windowWidth);
   ofDrawLine(0, windowWidth / 3, windowWidth, windowWidth / 3);
