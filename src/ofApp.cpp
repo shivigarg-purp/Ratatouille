@@ -5,6 +5,8 @@ int randomint(int min, int max) {
 }
 //--------------------------------------------------------------
 void ofApp::setup(){
+  ofSetBackgroundAuto(false);
+
 // createCanvas(500, 500);
 // background(0);
 // frameRate(32);
@@ -31,7 +33,7 @@ Cell::Cell(int cellnumber) {
 }
 
 void Cell::hop(){
-int hopDistance = 15;
+    int hopDistance = 15;
     int xHop = randomint(-1 * hopDistance, hopDistance);
     this->x = this->originalX + xHop;
     int yHop = randomint(-1 * hopDistance, hopDistance);
@@ -46,7 +48,7 @@ void Cell::draw(){
      int randomIndex = randomint(0, 2);
      this->c = colors[randomIndex];
      ofSetColor(this->c);
-     ofDrawCircle(this->x, this->y, 40);
+     ofDrawCircle(this->x, this->y, 25);
 }
 
 void ofApp::draw(){
